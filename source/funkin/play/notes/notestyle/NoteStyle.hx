@@ -384,9 +384,9 @@ class NoteStyle implements IRegistryEntry<NoteStyleData>
     switch (renderType)
     {
       case 'sparrow':
-        target.loadSparrow(_data?.assets?.noteStrumline?.assetPath ?? '');
+        target.loadSparrow(getStrumlineAssetPathRaw() ?? '');
       case 'animateatlas':
-        target.loadTextureAtlas(_data?.assets?.noteStrumline?.assetPath ?? '', null, cast getStrumlineAtlasSettings());
+        target.loadTextureAtlas(getStrumlineAssetPathRaw() ?? '', null, cast getStrumlineAtlasSettings());
     }
 
     target.scale.set(_data.assets.noteStrumline?.scale ?? 1.0);
@@ -407,6 +407,17 @@ class NoteStyle implements IRegistryEntry<NoteStyleData>
     return null;
   }
 
+  function getStrumlineAssetPathRaw():Null<String>
+  {
+    var rawPath:Null<String> = _data?.assets?.noteStrumline?.assetPath;
+    if (rawPath == null || StringTools.isBlank(rawPath))
+    {
+      return fallback?.getStrumlineAssetPathRaw();
+    }
+
+    return rawPath;
+  }
+
   public function applyStrumlineAnimations(target:StrumlineNote, dir:NoteDirection, renderType:String):Void
   {
     if (renderType == 'sparrow')
@@ -421,6 +432,12 @@ class NoteStyle implements IRegistryEntry<NoteStyleData>
 
   public function getStrumlineRenderType():String
   {
+    var rawPath:Null<String> = _data?.assets?.noteStrumline?.assetPath;
+    if (rawPath == null || StringTools.isBlank(rawPath))
+    {
+      return fallback?.getStrumlineRenderType() ?? 'sparrow';
+    }
+
     return _data?.assets?.noteStrumline?.renderType ?? fallback?.getStrumlineRenderType() ?? 'sparrow';
   }
 
