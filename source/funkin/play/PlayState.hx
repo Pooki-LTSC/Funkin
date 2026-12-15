@@ -2996,7 +2996,7 @@ class PlayState extends MusicBeatSubState
 
     FlxG.sound.music.onComplete = function()
     {
-      if (gameplayState.mayPauseGame) endSong(skipEndingTransition);
+      if (gameplayState.mayPauseGame && !gameplayState.isCutscene()) endSong(skipEndingTransition);
     };
 
     FlxG.sound.music.pitch = playbackRate;
